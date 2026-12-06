@@ -1403,7 +1403,7 @@
     "imageAlt": "באקו בדצמבר",
     "priceTiers": [],
     "image": "uploads/1795628503948-destination.jpg",
-    "order": 7
+    "order": 8
   },
   {
     "id": "deal-mwxo73hcshcw",
@@ -1425,7 +1425,7 @@
     "imageAlt": "הפלגה מקוזומל על סיפון ה-Norwegian Aqua",
     "priceTiers": [],
     "image": "uploads/1795704670561-destination.jpg",
-    "order": 6
+    "order": 7
   },
   {
     "id": "deal-mx1nowm6yj4u",
@@ -1447,7 +1447,7 @@
     "imageAlt": "דובאי בדצמבר",
     "priceTiers": [],
     "image": "uploads/1795945686559-destination.jpg",
-    "order": 5
+    "order": 6
   },
   {
     "id": "deal-mx4grymlrpeg",
@@ -1469,7 +1469,7 @@
     "imageAlt": "הפלגה ממיאמי על סיפון ה-Allure of the Seas",
     "priceTiers": [],
     "image": "uploads/1796115470349-destination.jpg",
-    "order": 4
+    "order": 5
   },
   {
     "id": "deal-mx4s1qf07b26",
@@ -1491,7 +1491,7 @@
     "imageAlt": "זנזיבר בדצמבר",
     "priceTiers": [],
     "image": "uploads/1796134402044-pasted.jpg",
-    "order": 3
+    "order": 4
   },
   {
     "id": "deal-mx7ms4ofwjau",
@@ -1513,7 +1513,7 @@
     "imageAlt": "חג המולד בבודפשט",
     "priceTiers": [],
     "image": "uploads/1796306954416-destination.jpg",
-    "order": 2
+    "order": 3
   },
   {
     "id": "deal-mx96htelgrzb",
@@ -1535,6 +1535,28 @@
     "imageAlt": "חג המולד בפראג",
     "priceTiers": [],
     "image": "uploads/1796400531741-destination.jpg",
+    "order": 2
+  },
+  {
+    "id": "deal-mxbpit1c91z0",
+    "title": "חג המולד בוינה",
+    "tag": "חבילת נופש",
+    "meta": "4 לילות",
+    "kind": "hotel",
+    "lastMinute": "auto",
+    "dateFrom": "2026-12-13",
+    "dateTo": "2026-12-17",
+    "dateNote": "",
+    "dates": "13.12-17.12",
+    "price": "6,048 ₪",
+    "priceNote": "לאדם",
+    "cardDesc": "אפשרויות אירוח (מלונות 5 כוכבים): חבילה מסודרת ומפנקת הכוללת טיסות ישירות, לינה וארוחת בוקר ומזוודה כלולה. כל מה שצריך כדי לצאת לחופשה בראש שקט.",
+    "desc": "חג המולד בוינה (בימים ראשון עד חמישי): חופשה מסודרת ומפנקת, שבה הכול מתוכנן עבורכם ביד אישית.\n\nמה כלול בחבילה:\n• טיסות ישירות (שעות טיסה: 15:40 | 13:15)\n• לינה כולל ארוחת בוקר\n• תיק גב עד 8 ק\"ג ומזוודה עד 23 ק\"ג\n\nSO/ Vienna – חדר Superior Room, Ferris Wheel View, Upper Floor\nHilton Vienna Plaza – חדר King Executive Room, Lounge Access\n\nרוצים לשדרג, לשנות תאריכים או לבנות משהו אחר? אני כאן כדי להתאים את החבילה בדיוק אליכם.",
+    "note": "עיכובים בטיסה באחריות חברת התעופה בלבד..  (ט.ל.ח)",
+    "active": true,
+    "imageAlt": "חג המולד בוינה",
+    "priceTiers": [],
+    "image": "uploads/1796553422977-destination.jpg",
     "order": 1
   }
 ]
