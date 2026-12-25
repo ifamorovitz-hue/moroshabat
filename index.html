@@ -793,17 +793,15 @@
       });
     }
     // No greeting popping over the page before the visitor opens the chat. Once a
-    // conversation is going, Yifat's replies preview as usual.
-    var quieted = [];
+    // conversation is going, Yifat's replies preview as usual. Tawk keeps rewriting
+    // the frame's inline style, so hide it with a property it doesn't set.
+    var quiet = document.createElement('style');
+    quiet.textContent = 'iframe[data-moro-quiet]{clip-path:inset(100%) !important}';
+    document.head.appendChild(quiet);
     setInterval(function(){
       var ongoing = !!(window.Tawk_API.isChatOngoing && window.Tawk_API.isChatOngoing());
-      if (ongoing) { quieted.splice(0).forEach(function(f){ f.style.setProperty('display', 'block', 'important'); }); return; }
       document.querySelectorAll('iframe').forEach(function(f){
-        try {
-          if (!f.contentDocument.querySelector('.tawk-message-preview')) return;
-          f.style.setProperty('display', 'none', 'important');
-          if (quieted.indexOf(f) < 0) quieted.push(f);
-        } catch (e) {}
+        try { f.toggleAttribute('data-moro-quiet', !ongoing && !!f.contentDocument.querySelector('.tawk-message-preview')); } catch (e) {}
       });
     }, 200);
     new MutationObserver(function(){ setTimeout(chatFont, 150); }).observe(document.documentElement, { childList: true, subtree: true });
