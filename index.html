@@ -792,6 +792,20 @@
         } catch (e) {}
       });
     }
+    // No greeting popping over the page before the visitor opens the chat. Once a
+    // conversation is going, Yifat's replies preview as usual.
+    var quieted = [];
+    setInterval(function(){
+      var ongoing = !!(window.Tawk_API.isChatOngoing && window.Tawk_API.isChatOngoing());
+      if (ongoing) { quieted.splice(0).forEach(function(f){ f.style.setProperty('display', 'block', 'important'); }); return; }
+      document.querySelectorAll('iframe').forEach(function(f){
+        try {
+          if (!f.contentDocument.querySelector('.tawk-message-preview')) return;
+          f.style.setProperty('display', 'none', 'important');
+          if (quieted.indexOf(f) < 0) quieted.push(f);
+        } catch (e) {}
+      });
+    }, 200);
     new MutationObserver(function(){ setTimeout(chatFont, 150); }).observe(document.documentElement, { childList: true, subtree: true });
     ['onLoad', 'onChatMaximized', 'onChatStarted', 'onChatEnded'].forEach(function(ev){
       window.Tawk_API[ev] = function(){ setTimeout(chatFont, 300); setTimeout(chatFont, 1500); };
