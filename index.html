@@ -754,6 +754,53 @@
     el.onload = function(){ queue.splice(0).forEach(function(n){ if (window.umami) window.umami.track(n); }); };
     document.head.appendChild(el);
   };
+  // Optional live chat (Tawk.to). Does nothing until site-content.json has chatEmbedId ("propertyId/widgetId").
+  window.moroInitChat = function(id){
+    if (window.__moroChat || !/^[A-Za-z0-9]+\/[A-Za-z0-9]+$/.test(id || '') || isAdminDevice()) return;
+    window.__moroChat = true;
+    window.Tawk_API = window.Tawk_API || {};
+    // keep the bubble above the fixed bottom bar (phone number + WhatsApp)
+    window.Tawk_API.customStyle = { visibility: {
+      desktop: { position: 'br', xOffset: 20, yOffset: 96 },
+      mobile: { position: 'br', xOffset: 12, yOffset: 110 }
+    } };
+    // Tawk has no font setting: put Heebo (same as the site) inside its iframes
+    function chatFont(){
+      document.querySelectorAll('iframe').forEach(function(f){
+        try {
+          var d = f.contentDocument;
+          if (!d || !d.head || d.getElementById('moroChatFont')) return;
+          if (!/tawk/i.test(f.title || '') && !/צ'אט/.test(f.title || '')) return;
+          var l = d.createElement('link');
+          l.id = 'moroChatFont';
+          l.rel = 'stylesheet';
+          l.href = 'https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap';
+          d.head.appendChild(l);
+          var s = d.createElement('style');
+          s.textContent = 'html,body,button,input,textarea,select,div,span,p,a,h1,h2,h3,h4{font-family:Heebo,Arial,sans-serif !important}'
+            // calmer, more conversational bubble; drop the repeated name label above it; less empty space under the header
+            + '.tawk-chat-bubble p,.tawk-chat-bubble span{font-size:16px !important;font-weight:400 !important;line-height:1.5 !important}'
+            + '.tawk-suggested-messages-option .tawk-button,.tawk-suggested-messages-option .tawk-button span{font-size:15px !important;font-weight:500 !important}'
+            + '.tawk-toolbar-agent-name{font-size:20px !important;font-weight:600 !important}'
+            // use the empty spacer next to the bubble so the text wraps less
+            + '.tawk-agent-chat > .tawk-flex-none{display:none !important}.tawk-message-body{margin-left:0 !important}'
+            + '.tawk-chat-name-margin{display:none !important}'
+            + '.tawk-chat-message-container{padding-top:0 !important}.tawk-body{margin-top:-4px !important}';
+          d.head.appendChild(s);
+        } catch (e) {}
+      });
+    }
+    new MutationObserver(function(){ setTimeout(chatFont, 150); }).observe(document.documentElement, { childList: true, subtree: true });
+    ['onLoad', 'onChatMaximized', 'onChatStarted', 'onChatEnded'].forEach(function(ev){
+      window.Tawk_API[ev] = function(){ setTimeout(chatFont, 300); setTimeout(chatFont, 1500); };
+    });
+    var el = document.createElement('script');
+    el.async = true;
+    el.src = 'https://embed.tawk.to/' + id;
+    el.charset = 'UTF-8';
+    el.setAttribute('crossorigin', '*');
+    document.head.appendChild(el);
+  };
 })();
 </script>
 </head>
@@ -2242,6 +2289,7 @@
 
     function applySiteContent(c){
       if (window.moroInitAnalytics) window.moroInitAnalytics(c.umamiWebsiteId);
+      if (window.moroInitChat) window.moroInitChat(c.chatEmbedId);
       setHtmlNl('c-heroTitle', c.heroTitle);
       var introEl = document.getElementById('c-introTitle');
       if (introEl && c.introTitle != null) introEl.innerHTML = escapeHtmlNl(c.introTitle).replace(/MOROSHABAT/g, '<span class="hi">MOROSHABAT</span>');
