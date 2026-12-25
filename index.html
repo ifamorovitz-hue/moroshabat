@@ -808,6 +808,18 @@
     ['onLoad', 'onChatMaximized', 'onChatStarted', 'onChatEnded'].forEach(function(ev){
       window.Tawk_API[ev] = function(){ setTimeout(chatFont, 300); setTimeout(chatFont, 1500); };
     });
+    // Open the chat by itself, once per visit. Waits while a popup is up or someone is
+    // typing; a link to a specific package is left alone so the package stays in view.
+    function autoOpen(){
+      try { if (sessionStorage.getItem('moroshabatChatOpened') || /[?&]deal=/.test(location.search)) return; } catch(e){}
+      var busy = document.querySelector('#promoOverlay:not([hidden]), #dealModalOverlay:not([hidden]), #shareOverlay:not([hidden]), #ieLoginOverlay:not([hidden])')
+        || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
+      if (busy) { setTimeout(autoOpen, 1000); return; }
+      try { sessionStorage.setItem('moroshabatChatOpened', '1'); } catch(e){}
+      window.Tawk_API.maximize();
+    }
+    var fontOnLoad = window.Tawk_API.onLoad;
+    window.Tawk_API.onLoad = function(){ fontOnLoad(); setTimeout(autoOpen, 300); };
     var el = document.createElement('script');
     el.async = true;
     el.src = 'https://embed.tawk.to/' + id;
@@ -1453,7 +1465,8 @@
   });
   function tryOpen(){
     var busy = document.querySelector('#dealModalOverlay:not([hidden]), #shareOverlay:not([hidden]), #ieLoginOverlay:not([hidden])')
-      || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
+      || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')
+      || !!(window.Tawk_API && window.Tawk_API.isChatMaximized && window.Tawk_API.isChatMaximized()); // not over an open chat
     if (busy) { setTimeout(tryOpen, 3000); return; }
     open();
   }
